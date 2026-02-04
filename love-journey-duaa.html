@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love Duaa 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .box {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 30px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        max-width: 420px;
+        width: 90%;
+        animation: pop 1s ease;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4081;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    button {
+        padding: 12px 26px;
+        font-size: 17px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: #ff4081;
+        color: white;
+    }
+
+    .yes:hover {
+        transform: scale(1.1);
+    }
+
+    .no {
+        background: #ccc;
+        color: #333;
+        position: absolute;
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 7s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.85); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<script>
+/* Floating hearts */
+function heart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (5 + Math.random() * 4) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 9000);
+}
+setInterval(heart, 500);
+
+/* Questions flow */
+let step = 0;
+
+const steps = [
+    {
+        title: "Hey Duaa 💕",
+        text: "I have a small question 🙈<br><br><b>Do you love me?</b>",
+        yes: "Yes 💖",
+        no: "No 🙃"
+    },
+    {
+        title: "Hehe 😌",
+        text: "Are you sure about that? 🤭<br><br><b>Do you REALLY love me?</b>",
+        yes: "Of course 💕",
+        no: "Not sure 😅"
+    },
+    {
+        title: "One more 🥺",
+        text: "Will you stay with me and support me always? 🤍",
+        yes: "Always ❤️",
+        no: "Hmm 🤔"
+    }
+];
+
+function moveNo(btn) {
+    const x = Math.random() * 260 - 130;
+    const y = Math.random() * 160 - 80;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function nextStep() {
+    step++;
+    if (step < steps.length) {
+        loadStep();
+    } else {
+        finalMessage();
+    }
+}
+
+function loadStep() {
+    const s = steps[step];
+    document.getElementById("content").innerHTML = `
+        <h1>${s.title}</h1>
+        <p>${s.text}</p>
+        <div class="buttons">
+            <button class="yes" onclick="nextStep()">${s.yes}</button>
+            <button class="no" onmouseover="moveNo(this)">${s.no}</button>
+        </div>
+    `;
+}
+
+function finalMessage() {
+    document.getElementById("content").innerHTML = `
+        <h1>My Love Duaa 🎂💖</h1>
+        <p>
+            Happy Birthday to the most beautiful soul in my life 🌸<br><br>
+            You are my happiness, my comfort, and my favorite person 💕<br>
+            I’m sorry for every moment I made you upset 🥺<br><br>
+            Thank you for loving me, choosing me, and being YOU ✨
+        </p>
+        <p style="font-size:22px;color:#ff4081;">
+            I love you endlessly ❤️
+        </p>
+    `;
+}
+</script>
+
+<div class="box" id="content">
+    <h1>Duaa 💗</h1>
+    <p>
+        I made something special just for you 🥰<br><br>
+        Ready? 😄
+    </p>
+    <div class="buttons">
+        <button class="yes" onclick="loadStep()">Start 💖</button>
+    </div>
+</div>
+
+</body>
+</html>
